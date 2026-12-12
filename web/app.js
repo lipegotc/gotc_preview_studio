@@ -128,7 +128,9 @@ function renderResults(container, result, category) {
     result.armories.forEach(armory => {
       const members = (armory.members.length > 1 ? "Shared by " : "Applies to ") + armory.members.join(", ");
       const node = panel("Armory · " + armory.name, members);
-      node.append(list(armory.stats, "armory-list"));
+      node.append(table(["Stat", `Value (CL ${armory.collection_level})`],
+        armory.stats.map(stat => [stat.name, stat.value]),
+        {formats: armory.stats.map(stat => ["text", stat.kind]), statColumn: 0}));
       collections.append(node);
     });
     container.append(collections);

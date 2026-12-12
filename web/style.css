@@ -87,8 +87,6 @@ tbody tr:last-child td { border-bottom: 0; }
 ul { margin: 7px 12px 10px; padding-left: 19px; }
 .roster { columns: 2; font-size: 13px; }
 .roster li { break-inside: avoid; }
-.armory-list { overflow-x: auto; }
-.armory-list li { white-space: nowrap; }
 .changes, .data-notes { margin-top: 13px; }
 summary { padding: 8px 12px; cursor: pointer; }
 details p { padding: 0 12px 9px; }
@@ -150,7 +148,7 @@ details p { padding: 0 12px 9px; }
   .table-scroll :is(th, td) { padding: 7px 5px; }
   .grid:is(.gear, .trinkets, .dragon) .numeric,
   .deck th, .deck th:not(:first-child), .changes table { min-width: 0; }
-  .stat-name, .deck th, .armory-list li { white-space: normal; overflow-wrap: anywhere; }
+  .stat-name, .deck th { white-space: normal; overflow-wrap: anywhere; }
   .panel-heading, .results-heading, .roster { overflow-wrap: anywhere; }
   .roster { columns: 1; }
   .json-layout { grid-template-columns: minmax(0,1fr); }

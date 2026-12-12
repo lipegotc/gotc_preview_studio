@@ -10,6 +10,7 @@ import re
 
 
 LEVELS = (40, 45, 50)
+ARMORY_COLLECTION_LEVELS = {"gear": 216, "trinkets": 110, "dragon": 134}
 HALF_STAT_PROGRESSION = re.compile(r"(?:^|_)event\d+\.5(?:_|$)", re.I)
 EQUIPMENT = {
     "gear": ("GearSets", "eq_events_", ("helmet", "chest", "pants", "ring", "weapon", "boots"),
@@ -360,20 +361,42 @@ class Catalog:
                 armory = self.index(armory_table).get(prefix.replace("eq_", "armcol_", 1) + token)
                 if armory and not any(self.index(armory_table).get(ref) is armory for ref, _ in collections.values()):
                     collections[armory["DID"]["ID"]] = (armory["DID"], [title])
+        collection_level = ARMORY_COLLECTION_LEVELS[category]
+        # Collection levels are one-based positions in the progression entries.
+        entry_index = collection_level - 1
+        armory_progressions = None
+        if collections:
+            if "armorypropertyprogressions.json" in self.paths:
+                armory_progressions = self.index("ArmoryPropertyProgressions")
+            else:
+                result["warnings"].append("Armory values unavailable. Snapshot is missing ArmoryPropertyProgressions.json.")
         for reference, members in collections.values():
             armory = self.index(armory_table).get(reference)
             if not armory:
                 result["warnings"].append(f"Armory definition missing for {reference.get('Name')}.")
                 continue
+            name = self.label(armory.get("CollectionName"), members[0] if set_table else words(code(armory).removeprefix("armcol_trinket_").rsplit("_", 1)[0]))
             stats = []
             for bonus in armory.get("Bonuses", []):
                 modifier_row = self.index(armory_table + "_ArmoryPropertyModderTable").get(bonus.get("DID", {}))
-                if modifier_row:
-                    stats.extend(self.property(mod["Property"])[0] for mod in modifier_row.get("PropMods", []) if mod.get("Property"))
-                else:
+                if not modifier_row:
                     result["warnings"].append(f"Missing armory bonus {bonus.get('DID', {}).get('Name', '')}.")
-            name = self.label(armory.get("CollectionName"), members[0] if set_table else words(code(armory).removeprefix("armcol_trinket_").rsplit("_", 1)[0]))
-            result["armories"].append({"name": name, "members": members, "stats": stats})
+                    continue
+                for modifier in modifier_row.get("PropMods", []):
+                    prop = modifier.get("Property")
+                    if not prop:
+                        continue
+                    stat_name, kind = self.property(prop)
+                    value = None
+                    if armory_progressions is not None:
+                        progression = armory_progressions.get(modifier.get("Progression"))
+                        entries = (progression or {}).get("Entries") or []
+                        if entry_index < len(entries):
+                            value = number(entries[entry_index])
+                        if value is None:
+                            result["warnings"].append(f"Missing armory value for {name} · {stat_name} at CL {collection_level}.")
+                    stats.append({"name": stat_name, "value": value, "kind": kind})
+            result["armories"].append({"name": name, "members": members, "collection_level": collection_level, "stats": stats})
         if not result["groups"]:
             raise ValueError(" ".join(result["warnings"] or ["No equipment with stats was found."]))
         return result

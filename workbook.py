@@ -83,8 +83,12 @@ def export(result, category):
         row += 1
         band(row, 1, min(total_width, 4), "Applies to " + ", ".join(armory["members"]), "F2F7F4")
         row += 1
+        cell(row, 1, "Stat", bold=True, fill="EAF0F2")
+        cell(row, 2, f"Value (CL {armory['collection_level']})", bold=True, fill="EAF0F2")
+        row += 1
         for stat in armory["stats"]:
-            cell(row, 1, stat)
+            cell(row, 1, stat["name"])
+            cell(row, 2, stat["value"], kind=stat["kind"])
             row += 1
         row += 1
     if any(group.get("half_stats") for group in groups):

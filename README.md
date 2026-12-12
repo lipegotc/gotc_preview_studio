@@ -37,7 +37,7 @@ Enter the short ID, or choose it from **Find an ID**. Enter multiple IDs separat
 | Heroes | `edmuretully_lordofriverrun, roslinfrey_roseofthecrossings` |
 | Hero decks | `heroic9, mythic9` |
 
-For equipment, each selected level adds a **Value** column to each item's stat table. Stat names stay on one line, and wide tables scroll horizontally. Half stats from event progressions such as event14.5 appear in red. Armories show bonus names and link through the game's collection data. For decks, choose **Simple** for the starting row and cap milestones or **Detailed** for every star. The same selection applies to the workbook.
+For equipment, each selected level adds a **Value** column to each item's stat table. Stat names stay on one line on desktop, and wide tables scroll horizontally. Half stats from event progressions such as event14.5 appear in red. Linked armories show bonus names and values from `ArmoryPropertyProgressions.json` at fixed collection levels (CL). General gear uses CL 216, trinkets use CL 110, and dragon gear uses CL 134. For decks, choose **Simple** for the starting row and cap milestones or **Detailed** for every star. These previews can also be exported as workbooks.
 
 **Display locale** controls the preview. Workbook values are stored as numbers with explicit percentage, integer, or decimal formats. The receiving Google Sheet's locale controls its separators. **Data notes** report missing values or unavailable localization.
 
