@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GOTC Preview Studio</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/json-viewer.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell masthead">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">G</span>GOTC Preview Studio</p>
+      <div class="masthead-controls">
+        <span id="snapshot-status" class="snapshot">Checking local data</span>
+        <div class="theme-control">
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <nav class="shell navigation" aria-label="Studio">
+      <button type="button" data-view="updates" aria-current="page">Updates</button>
+      <button type="button" data-view="gear">Gear</button>
+      <button type="button" data-view="trinkets">Trinkets</button>
+      <button type="button" data-view="dragon">Dragon gear</button>
+      <button type="button" data-view="heroes">Heroes</button>
+      <button type="button" data-view="decks">Hero decks</button>
+      <button type="button" data-view="json">JSON viewer</button>
+    </nav>
+  </header>
+  <main class="shell" id="content"></main>
+  <template id="update-template">
+    <div class="page-heading">
+      <div><h1>Update game data</h1><p id="snapshot-path" class="muted"></p></div>
+    </div>
+    <form id="update-form" class="control-panel">
+      <label class="wide">Database URI<input name="uri" type="text" inputmode="url" required placeholder="Paste a folder URI or StaticData.json URI" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button class="primary" type="submit">Check and update</button>
+    </form>
+    <p class="form-status" role="status"></p>
+    <div id="report"></div>
+  </template>
+  <template id="extract-template">
+    <div class="page-heading">
+      <div><h1 id="view-title"></h1><p id="view-description" class="muted"></p></div>
+      <label class="locale-control">Display locale
+        <select id="locale"><option value="en-US">English (US)</option><option value="pt-BR">Português (Brasil)</option></select>
+      </label>
+    </div>
+    <form id="extract-form" class="control-panel">
+      <label id="ids-label" class="wide"><span></span><input name="ids" required autocomplete="off" spellcheck="false" maxlength="1500"></label>
+      <label id="picker-label" hidden>Find an ID
+        <select id="picker"><option value="">Choose an ID</option></select>
+      </label>
+      <fieldset id="levels" hidden>
+        <legend>Levels</legend>
+        <label><input type="checkbox" name="levels" value="40"> 40</label>
+        <label><input type="checkbox" name="levels" value="45"> 45</label>
+        <label><input type="checkbox" name="levels" value="50"> 50</label>
+      </fieldset>
+      <label id="deck-layout" hidden>Preview and export layout
+        <select name="layout"><option value="simple">Simple</option><option value="detailed">Detailed · Every star</option></select>
+      </label>
+      <button class="primary" type="submit">Preview</button>
+      <button type="button" class="secondary" id="export" disabled>Export .xlsx</button>
+    </form>
+    <p class="form-status" role="status"></p>
+    <div id="results"></div>
+  </template>
+  <template id="json-template">
+    <div class="page-heading">
+      <div><h1>JSON viewer</h1><p class="muted">Browse the files in the current game snapshot.</p></div>
+      <a class="secondary json-action" data-json-full target="_blank" rel="noopener" hidden>Open full JSON</a>
+    </div>
+    <div class="json-layout">
+      <aside aria-label="Files and records">
+        <label for="json-file-search">Find a file</label>
+        <input id="json-file-search" type="search" placeholder="Filter by file name">
+        <label for="json-file">Snapshot file</label>
+        <select id="json-file"></select>
+        <p class="muted" data-json-file-count></p>
+        <label for="json-search">Find a record</label>
+        <input id="json-search" type="search" placeholder="Name, ID, or field value" maxlength="200">
+        <p class="muted" data-json-count role="status"></p>
+        <div class="json-records" data-json-records></div>
+        <label class="json-mobile-record" for="json-record">Record</label>
+        <select class="json-mobile-record" id="json-record"></select>
+        <div class="json-pages" data-json-record-pages></div>
+      </aside>
+      <section class="panel json-inspector" aria-label="Record inspector">
+        <div class="json-toolbar">
+          <div class="json-breadcrumb" data-json-path aria-label="JSON path"></div>
+          <div class="json-switch" aria-label="Record format">
+            <button type="button" data-json-mode="readable" aria-pressed="true">Readable</button>
+            <button type="button" data-json-mode="raw" aria-pressed="false">Raw JSON</button>
+          </div>
+        </div>
+        <div class="json-detail" data-json-detail aria-live="polite"></div>
+      </section>
+    </div>
+    <p class="form-status" data-json-status role="status"></p>
+  </template>
+</body>
+</html>

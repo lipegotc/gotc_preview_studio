@@ -1,0 +1,12 @@
+# Game data and generated output
+*.[jJ][sS][oO][nN]
+json_downloaded/
+snapshot_history/
+enUS.txt
+Deltas_enUS.txt
+*.xlsx
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]

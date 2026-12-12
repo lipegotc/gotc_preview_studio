@@ -1,0 +1,169 @@
+:root {
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  color: var(--ink);
+  background: var(--canvas);
+  --canvas: light-dark(#faf9f5, #14191d);
+  --surface: light-dark(#fff, #1a2127);
+  --ink: light-dark(#20272b, #eef1f0);
+  --muted: light-dark(#57636a, #aebdc5);
+  --line: light-dark(#deded6, #39454d);
+  --accent: light-dark(#14594e, #a2e2d2);
+  --tint: light-dark(#e3f2ed, #253e3b);
+  --heroic: light-dark(#eee8f7, #362c44);
+  --mythic: light-dark(#f9ecd9, #453521);
+  --danger: light-dark(#a02e39, #ffadb4);
+  --half-stat: light-dark(#a52b38, #ff9aa4);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.shell { max-width: 1392px; margin: auto; padding-inline: clamp(15px, 4vw, 52px); }
+main.shell[data-view=decks] { max-width: 1600px; padding-inline: clamp(12px, 1.5vw, 24px); }
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.masthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 18px; }
+.brand { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
+.brand-mark { background: var(--tint); color: var(--accent); border-radius: 8px; width: 29px; height: 29px; text-align: center; line-height: 29px; font-family: Georgia, serif; }
+.masthead-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 16px; }
+.masthead-controls .theme-control { display: flex; align-items: center; gap: 7px; }
+.theme-control select { width: auto; }
+.snapshot { font-size: 13px; color: var(--muted); }
+.navigation { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 9px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button, input, select { border-radius: 7px; }
+.navigation button { border: 0; padding: 8px 12px; background: transparent; }
+.navigation button:hover, .navigation button[aria-current] { background: var(--tint); color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { padding-block: 27px 48px; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 17px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(25px, 4vw, 37px); letter-spacing: -.035em; line-height: 1.15; }
+h2 { font-size: 23px; letter-spacing: -.02em; }
+h3 { font-size: 15px; }
+.muted { color: var(--muted); }
+.page-heading p { margin-top: 5px; overflow-wrap: anywhere; }
+.control-panel { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; background: var(--surface); border: 1px solid var(--line); padding: 14px; border-radius: 10px; }
+label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; min-width: 0; }
+.wide { flex: 1 1 240px; }
+input:not([type=checkbox]), select { border: 1px solid var(--line); background: var(--surface); padding: 8px 9px; width: 100%; min-height: 39px; }
+input::placeholder { color: var(--muted); }
+#picker-label { flex: 0 1 210px; }
+fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; min-height: 44px; padding: 3px 9px 6px; border: 1px solid var(--line); border-radius: 7px; }
+legend { font-weight: 650; font-size: 13px; padding-inline: 3px; }
+fieldset label { display: flex; align-items: center; }
+input[type=checkbox] { accent-color: var(--accent); }
+.primary, .secondary { padding: 8px 13px; border: 1px solid var(--line); min-height: 39px; font-weight: 650; }
+.primary { background: var(--tint); border-color: var(--tint); color: var(--accent); }
+.secondary { background: var(--surface); color: var(--accent); }
+.form-status { padding-block: 10px; font-size: 13px; color: var(--muted); }
+.error { color: var(--danger); }
+.results-heading { margin-bottom: 9px; }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 12px; }
+.grid:is(.gear, .trinkets, .dragon, .decks) { display: flex; flex-wrap: wrap; }
+.grid:is(.gear, .trinkets, .dragon, .decks) > .panel { flex: 1 1 max-content; max-width: 100%; }
+.grid:is(.gear, .trinkets, .dragon) .numeric { min-width: 6rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+.panel-heading { padding: 9px 12px; background: var(--tint); border-bottom: 1px solid var(--line); }
+.panel-heading.heroic { background: var(--heroic); }
+.panel-heading.mythic { background: var(--mythic); }
+.panel-heading .muted { font-size: 13px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 7px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; font-weight: 650; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+.stat-name { white-space: nowrap; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.deck th { min-width: 76px; }
+.deck th:not(:first-child) { min-width: 118px; }
+.deck th { white-space: nowrap; }
+.unclassified { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
+.half-stat { color: var(--half-stat); }
+.half-stat-key { margin: 0 0 9px; font-size: 13px; color: var(--muted); }
+ul { margin: 7px 12px 10px; padding-left: 19px; }
+.roster { columns: 2; font-size: 13px; }
+.roster li { break-inside: avoid; }
+.armory-list { overflow-x: auto; }
+.armory-list li { white-space: nowrap; }
+.changes, .data-notes { margin-top: 13px; }
+summary { padding: 8px 12px; cursor: pointer; }
+details p { padding: 0 12px 9px; }
+.changes table { min-width: 450px; }
+.changes td { overflow-wrap: anywhere; }
+.changes .change-fields { margin: 0; padding-left: 18px; }
+.changes .change-fields li + li { margin-top: 4px; }
+.changes-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+.backup { padding: 0 12px 10px; overflow-wrap: anywhere; }
+.note { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.json-layout { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); gap: 14px; }
+.json-layout aside { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.json-layout aside label:not(:first-child) { margin-top: 4px; }
+.json-layout aside .muted, .json-records small, .json-value small { font-size: 12px; }
+.json-records { display: grid; gap: 4px; max-height: 32rem; overflow: auto; }
+.json-record-button { display: grid; gap: 2px; min-width: 0; padding: 7px; text-align: start; overflow-wrap: anywhere; }
+.json-record-button small { color: var(--muted); }
+.json-layout button { border: 1px solid var(--line); background: var(--surface); }
+.json-layout button[aria-pressed=true], .json-record-button[aria-current=true] { background: var(--tint); color: var(--accent); }
+.json-mobile-record { display: none; }
+.json-pages, .json-switch, .json-toolbar, .json-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.json-pages { justify-content: end; margin-top: 6px; }
+.json-pages .muted { font-size: 12px; }
+.json-toolbar { justify-content: space-between; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+.json-breadcrumb { min-width: 0; max-width: 100%; }
+.json-breadcrumb button { min-width: 0; overflow-wrap: anywhere; }
+.json-breadcrumb button, .json-switch button, .json-inline-action { font-size: 12px; padding: 5px 7px; }
+.json-detail { min-width: 0; padding: 10px; }
+.json-detail h2 { overflow-wrap: anywhere; margin-bottom: 8px; }
+.json-record-reference { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px;
+  margin-bottom: 8px; font-size: 12px; overflow-wrap: anywhere; }
+.json-fields table { table-layout: fixed; }
+.json-fields th:first-child { width: 25%; }
+.json-fields th:nth-child(2) { width: 43%; }
+.json-detail td, .json-detail th { overflow-wrap: anywhere; }
+.json-value { display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0; }
+.json-value code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.json-value button { text-align: start; }
+.json-array table { min-width: 480px; }
+.json-action { display: inline-block; border-radius: 7px; text-decoration: none; }
+.json-raw { background: var(--canvas); border: 1px solid var(--line); border-radius: 7px;
+  font: 13px/1.5 ui-monospace, monospace; padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 790px) {
+  .grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Android's desktop-site mode can give a phone a wider layout viewport. */
+@media (max-width: 640px), (any-pointer: coarse) and (max-width: 1024px) {
+  .shell, main.shell[data-view=decks] { padding-inline: 12px; }
+  .masthead { padding-block: 12px; }
+  .navigation { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .navigation button { padding-inline: 4px; }
+  .navigation button, .primary, .secondary { min-height: 44px; }
+  .wide, #picker-label { flex-basis: 100%; }
+  .control-panel input:not([type=checkbox]), .control-panel select { font-size: 16px; }
+  .grid { grid-template-columns: minmax(0,1fr); }
+  .grid:is(.gear, .trinkets, .dragon, .decks) > .panel { flex-basis: 100%; }
+  .table-scroll table { font-size: 13px; }
+  .table-scroll :is(th, td) { padding: 7px 5px; }
+  .grid:is(.gear, .trinkets, .dragon) .numeric,
+  .deck th, .deck th:not(:first-child), .changes table { min-width: 0; }
+  .stat-name, .deck th, .armory-list li { white-space: normal; overflow-wrap: anywhere; }
+  .panel-heading, .results-heading, .roster { overflow-wrap: anywhere; }
+  .roster { columns: 1; }
+  .json-layout { grid-template-columns: minmax(0,1fr); }
+  .json-layout .json-mobile-record { display: block; }
+  .json-records { display: none; }
+  .json-layout :is(input, select) { font-size: 16px; }
+  .json-layout button { min-height: 36px; }
+  .json-detail { padding: 7px; }
+  .json-array table, .json-array tbody, .json-array tr { display: block; min-width: 0; }
+  .json-array thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .json-array tbody tr { margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .json-array td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px; }
+  .json-array td::before { content: attr(data-json-column); color: var(--muted); }
+  .json-array td:first-child { display: block; }
+  .json-array td:first-child::before { content: none; }
+}
